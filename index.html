@@ -3,707 +3,274 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hyper Engineering | AI Native Engineering</title>
-    <meta name="description" content="We build AI-powered solutions.">
+    <title>Hyper Engineering: small tools, games and experiments</title>
+    <meta name="description" content="Independent software built with AI. NoteGateway for Supernote is live, and a word game is on the way.">
     <meta property="og:title" content="Hyper Engineering">
-    <meta property="og:description" content="We build AI-powered solutions.">
+    <meta property="og:description" content="Independent software built with AI. NoteGateway for Supernote is live, and a word game is on the way.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hyper.engineering">
-    <meta property="og:image" content="https://hyper.engineering/assets/main-s.png">
-    <meta name="theme-color" content="#04263a">
-    <link rel="icon" type="image/png" href="assets/main-s.png">
+    <meta property="og:image" content="https://hyper.engineering/assets/desk.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#fbf7ef">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --paper: #fbf7ef;
+            --card: #fffdf8;
+            --ink: #14151a;
+            --soft: #4a4d57;
+            --line: #23305a;
+            --blue: #1557ff;
+            --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            --hand: "Architects Daughter", "Comic Sans MS", cursive;
         }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
-            background: #010e1a;
-            color: #8fb5c8;
-            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        a {
-            color: #7dd3fc;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: #eaf6fc;
-        }
-
-        @keyframes glowPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-
-        @keyframes dotPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.8); }
-        }
-
-        @keyframes floatY {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-14px); }
-        }
-
-        @keyframes bubbleUp {
-            0% { transform: translateY(0); opacity: 0; }
-            12% { opacity: 0.9; }
-            100% { transform: translateY(-560px); opacity: 0; }
-        }
-
-        @keyframes flipIn {
-            from { opacity: 0; transform: perspective(1200px) rotateX(10deg) translateY(20px); }
-            to { opacity: 1; transform: perspective(1200px) rotateX(0deg) translateY(0); }
-        }
-
-        .page {
-            min-height: 100vh;
-            background: linear-gradient(180deg, #04263a 0%, #052c44 40%, #031b2e 80%, #010e1a 100%);
-            position: relative;
-            overflow: hidden;
-            padding: 28px;
-        }
-
-        /* Ambient decoration: glow orbs, light rays, bubbles */
-        .orb, .ray, .bubble {
-            position: absolute;
-            pointer-events: none;
-        }
-
-        .orb {
-            border-radius: 50%;
-            filter: blur(24px);
-        }
-
-        .orb-1 {
-            top: -220px;
-            right: -160px;
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(125,211,252,0.22) 0%, transparent 65%);
-            animation: glowPulse 10s ease-in-out infinite;
-        }
-
-        .orb-2 {
-            bottom: -180px;
-            left: -160px;
-            width: 620px;
-            height: 620px;
-            background: radial-gradient(circle, rgba(56,140,190,0.25) 0%, transparent 65%);
-            animation: glowPulse 13s ease-in-out infinite;
-        }
-
-        .ray {
-            filter: blur(8px);
-        }
-
-        .ray-1 {
-            top: -140px;
-            left: 28%;
-            width: 420px;
-            height: 760px;
-            background: linear-gradient(180deg, rgba(125,211,252,0.14), transparent 75%);
-            transform: skewX(-12deg);
-        }
-
-        .ray-2 {
-            top: -100px;
-            left: 54%;
-            width: 260px;
-            height: 680px;
-            background: linear-gradient(180deg, rgba(125,211,252,0.09), transparent 70%);
-            transform: skewX(-16deg);
-        }
-
-        .bubble {
-            border-radius: 50%;
-            border: 1.5px solid rgba(185,230,250,0.6);
-        }
-
-        .bubble-1 { bottom: 8%;  left: 12%;  width: 14px; height: 14px; border-color: rgba(185,230,250,0.7);  background: rgba(185,230,250,0.1);  animation: bubbleUp 9s  linear infinite; }
-        .bubble-2 { bottom: 2%;  left: 22%;  width: 9px;  height: 9px;  border-color: rgba(185,230,250,0.55); animation: bubbleUp 7s  linear 2s infinite; }
-        .bubble-3 { bottom: 30%; left: 40%;  width: 12px; height: 12px; border-color: rgba(185,230,250,0.6);  background: rgba(185,230,250,0.08); animation: bubbleUp 10s linear 1s infinite; }
-        .bubble-4 { bottom: 12%; left: 58%;  width: 8px;  height: 8px;  border-color: rgba(185,230,250,0.5);  animation: bubbleUp 8s  linear 4s infinite; }
-        .bubble-5 { bottom: 40%; right: 16%; width: 13px; height: 13px; border-color: rgba(185,230,250,0.65); background: rgba(185,230,250,0.1);  animation: bubbleUp 11s linear 3s infinite; }
-        .bubble-6 { bottom: 5%;  right: 8%;  width: 10px; height: 10px; border-color: rgba(185,230,250,0.55); animation: bubbleUp 9s  linear 6s infinite; }
-
-        .wrap {
-            position: relative;
-            max-width: 1180px;
-            margin: 0 auto;
-        }
-
-        .cards {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        /* Flip cards: click flips front/back, hover lifts the frosted-glass chrome in */
-        .card {
-            cursor: pointer;
-        }
-
-        .card:focus-visible {
-            outline: 2px solid rgba(125,211,252,0.5);
-            outline-offset: 4px;
-            border-radius: 16px;
-        }
-
-        .card-inner {
-            display: grid;
-            transition: transform 0.75s cubic-bezier(0.35, 0.1, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-
-        .card.flipped .card-inner {
-            transform: rotateX(180deg);
-        }
-
-        .face {
-            grid-area: 1 / 1;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            border: 1px solid transparent;
-            border-radius: 16px;
-            background: transparent;
-            transition: visibility 0s 0.36s, background 0.45s ease, border-color 0.45s ease,
-                        box-shadow 0.45s ease, backdrop-filter 0.45s ease, -webkit-backdrop-filter 0.45s ease;
-        }
-
-        .face-back {
-            transform: rotateX(-180deg);
-            visibility: hidden;
-        }
-
-        .card.flipped .face-front { visibility: hidden; }
-        .card.flipped .face-back { visibility: visible; }
-
-        .card:hover .face,
-        .card.flipped .face {
-            backdrop-filter: blur(9px);
-            -webkit-backdrop-filter: blur(9px);
-        }
-
-        .eyebrow {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            letter-spacing: 0.32em;
-            text-transform: uppercase;
-            color: #5d8299;
-            font-weight: 400;
-        }
-
-        .mono-note {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            color: #5d8299;
-        }
-
-        /* Hero */
-        .card-hero {
-            flex: 1 1 100%;
-            perspective: 1800px;
-            animation: flipIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
-        }
-
-        .card-hero .face-front {
-            padding: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 44px;
-            flex-wrap: wrap;
-            box-shadow: 0 24px 70px rgba(0,0,0,0);
-        }
-
-        .card-hero:hover .face-front,
-        .card-hero.flipped .face-front {
-            background: rgba(255,255,255,0.045);
-            border-color: rgba(255,255,255,0.14);
-            box-shadow: 0 24px 70px rgba(0,0,0,0.3);
-        }
-
-        .card-hero:hover .face-back,
-        .card-hero.flipped .face-back {
-            background: rgba(125,211,252,0.06);
-            border-color: rgba(125,211,252,0.25);
-        }
-
-        .hero-copy {
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-            min-width: 300px;
-        }
-
-        .hero-copy h1 {
-            font-size: clamp(44px, 6vw, 72px);
-            font-weight: 700;
-            letter-spacing: -0.045em;
-            line-height: 0.98;
-            color: #eaf6fc;
-        }
-
-        .hero-copy h1 .dot {
-            color: #7dd3fc;
-        }
-
-        .hero-pitch {
-            font-size: 21px;
-            color: #c3dcea;
-        }
-
-        .hero-logo {
-            width: min(270px, 40%);
-            height: auto;
-            filter: drop-shadow(0 24px 50px rgba(2,20,35,0.8)) drop-shadow(0 0 44px rgba(125,211,252,0.3));
-            animation: floatY 7s ease-in-out infinite;
-        }
-
-        .card-hero .face-back {
-            padding: 56px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 18px;
-        }
-
-        .about-text {
-            font-size: clamp(20px, 2.6vw, 28px);
-            line-height: 1.4;
-            color: #eaf6fc;
-            max-width: 760px;
-        }
-
-        .about-meta {
-            font-size: 15px;
-            color: #8fb5c8;
-        }
-
-        /* Projects */
-        .card-proj {
-            flex: 1 1 100%;
-            perspective: 1800px;
-            animation: flipIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-        }
-
-        .card-proj .face-front {
-            padding: 44px 52px;
-            box-shadow: 0 24px 70px rgba(0,0,0,0);
-        }
-
-        .card-proj:hover .face-front,
-        .card-proj.flipped .face-front {
-            background: rgba(125,211,252,0.07);
-            border-color: rgba(125,211,252,0.3);
-            box-shadow: 0 24px 70px rgba(0,0,0,0.3);
-        }
-
-        .card-proj:hover .face-back,
-        .card-proj.flipped .face-back {
-            background: rgba(125,211,252,0.1);
-            border-color: rgba(125,211,252,0.35);
-        }
-
-        .section-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            margin-bottom: 26px;
-        }
-
-        .proj-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 28px;
-            flex-wrap: wrap;
-        }
-
-        .proj-info {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .proj-title-row {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .proj-title {
-            font-size: 38px;
-            font-weight: 700;
-            color: #eaf6fc;
-            letter-spacing: -0.03em;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #bfe9ff;
-            background: rgba(125,211,252,0.14);
-            border: 1px solid rgba(125,211,252,0.4);
-            border-radius: 999px;
-            padding: 8px 16px;
-            white-space: nowrap;
-        }
-
-        .badge-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #7dd3fc;
-            animation: dotPulse 2.4s ease-in-out infinite;
-        }
-
-        .proj-tagline {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
             font-size: 18px;
-            color: #c3dcea;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
+        a { color: inherit; }
+        a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-        .proj-link {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11.5px;
-            color: #5d8299;
+        .mono {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--line);
         }
-
-        .stores {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .store {
-            display: inline-flex;
-            align-items: center;
-            gap: 11px;
-            border-radius: 12px;
-            padding: 10px 20px 10px 16px;
-            white-space: nowrap;
-        }
-
-        .store-soon {
-            color: #4c7288;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.12);
-            cursor: not-allowed;
-        }
-
-        .store-live {
-            color: #eaf6fc;
-            background: rgba(125,211,252,0.18);
-            border: 1px solid rgba(125,211,252,0.45);
-            transition: background 0.2s ease;
-        }
-
-        .store-live:hover {
-            color: #eaf6fc;
-            background: rgba(125,211,252,0.28);
-        }
-
-        .store-label {
-            display: flex;
-            flex-direction: column;
+        .hand {
+            font-family: var(--hand);
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            font-size: 17px;
             line-height: 1.25;
         }
 
-        .store-label small {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 8.5px;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #3b5d70;
-        }
+        /* Nav */
+        nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 16px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; text-decoration: none; }
+        .brand svg { width: 34px; height: 34px; flex: none; }
+        .nav-links { display: flex; align-items: center; gap: 30px; font-size: 15.5px; }
+        .nav-links a { text-decoration: none; }
+        .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-        .store-live .store-label small {
-            color: #9fd7f5;
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 12px 22px; border-radius: 6px;
+            font: 600 16px var(--sans); text-decoration: none;
+            border: 2px solid var(--ink); background: transparent; color: var(--ink);
+            transition: transform .12s ease, box-shadow .12s ease;
         }
+        .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+        .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+        .btn-blue:hover { box-shadow: 3px 3px 0 var(--ink); }
+        .nav-links .btn { padding: 9px 18px; font-size: 15px; }
+        .nav-links .btn:hover { text-decoration: none; }
 
-        .store-label span {
-            font-size: 15px;
-            font-weight: 500;
+        /* Hero */
+        .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: center; padding: 26px 0 56px; }
+        .log { display: inline-block; white-space: nowrap; font-size: clamp(10px, 2.9vw, 12.5px); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin-bottom: 18px; }
+        h1 { font-size: clamp(42px, 5.6vw, 68px); line-height: 1.0; letter-spacing: -.035em; font-weight: 800; }
+        h1 .u { position: relative; white-space: nowrap; }
+        h1 .u svg { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .22em; overflow: visible; }
+        .lede { margin: 26px 0 30px; font-size: 19px; color: var(--soft); max-width: 30em; }
+        .lede strong { color: var(--ink); font-weight: 600; }
+        .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+        .hero-art { position: relative; }
+        .hero-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+
+        /* Sections */
+        section { border-top: 1.5px solid var(--line); padding: 34px 0 62px; }
+        .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; }
+        .sec-head .mono { display: block; margin-bottom: 6px; }
+        h2 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -.03em; line-height: 1.1; font-weight: 800; }
+
+        /* Project cards */
+        .card { position: relative; background: var(--card); border: 1.5px solid #c9cbd6; border-radius: 10px; padding: 30px 30px 26px; }
+        .card h3 { font-size: 27px; letter-spacing: -.02em; line-height: 1.15; font-weight: 800; }
+        .card h3 small { font: 500 16px var(--sans); color: var(--soft); letter-spacing: 0; margin-left: 4px; }
+        .card p { margin-top: 14px; color: var(--soft); }
+        .card p.why { color: var(--ink); font-size: 20px; line-height: 1.4; }
+        .icon { width: 52px; height: 52px; border-radius: 12px; background: #e3ecff; display: grid; place-items: center; margin-bottom: 18px; }
+        .icon svg { width: 28px; height: 28px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .sticky {
+            position: absolute; top: 22px; right: 24px;
+            font-family: var(--hand); font-size: 16px; letter-spacing: .08em; text-transform: uppercase;
+            padding: 5px 14px; transform: rotate(4deg);
+            box-shadow: 1px 2px 0 rgba(20, 21, 26, .12);
         }
+        .sticky.live { background: #c9efc4; color: #14532d; }
+        .sticky.soon { background: #ffe58a; color: #5c4400; transform: rotate(-3deg); }
+        .fine { font-size: 13.5px; color: #6b6e78; }
+        .feature-main { max-width: 640px; }
+        .feature .fine { margin-top: 18px; }
+        .visit { margin-top: 24px; }
+        .row { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; margin-top: 22px; padding: 22px 30px; }
+        .row .icon { margin-bottom: 0; }
+        .row h3 { font-size: 22px; }
+        .row p { margin-top: 2px; }
+        .row .sticky { position: static; }
+        .link { font-weight: 600; color: var(--blue); text-decoration: none; white-space: nowrap; }
+        .link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-        .card-proj .face-back {
-            padding: 44px 52px;
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
+        /* About letter */
+        .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+        .letter {
+            position: relative; background: var(--card); border: 1.5px solid #c9cbd6;
+            padding: 38px 42px 34px; transform: rotate(.6deg);
+            box-shadow: 6px 7px 0 rgba(35, 48, 90, .1);
         }
-
-        .card-proj .face-back .section-head {
-            margin-bottom: 0;
+        .letter::before {
+            content: ""; position: absolute; top: -13px; left: 50%; width: 110px; height: 26px;
+            transform: translateX(-50%) rotate(-2deg); background: rgba(255, 229, 138, .85);
         }
+        .letter .mono { display: block; margin-bottom: 20px; font-size: 11.5px; }
+        .letter p { margin-bottom: 16px; }
+        .letter p:last-of-type { margin-bottom: 0; }
+        .sign { font-family: var(--hand); color: var(--blue); font-size: 26px; margin-top: 22px; transform: rotate(-3deg); display: inline-block; }
+        .stamp { position: absolute; right: -28px; bottom: -34px; width: 122px; height: 122px; transform: rotate(-12deg); color: var(--blue); opacity: .9; }
 
-        .proj-details {
-            font-size: 17px;
-            line-height: 1.55;
-            color: #c3dcea;
-            max-width: 720px;
+        /* Hello */
+        .hello { text-align: center; padding-bottom: 76px; }
+        .hello .mono { display: block; margin-bottom: 10px; }
+        .mail { display: inline-block; margin-top: 20px; font-size: clamp(26px, 4.4vw, 48px); font-weight: 800; letter-spacing: -.03em; text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 4px; text-underline-offset: 8px; text-decoration-skip-ink: none; }
+        .mail:hover { color: var(--blue); }
+        .hello p { color: var(--soft); margin-top: 22px; }
+
+        footer { border-top: 1.5px solid var(--line); padding: 22px 0 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 14.5px; color: var(--soft); }
+        footer strong { color: var(--ink); }
+
+        @media (max-width: 860px) {
+            body { font-size: 17px; }
+            .hero, .about { grid-template-columns: 1fr; }
+            .row { grid-template-columns: auto 1fr; }
+            .row .sticky { grid-column: 1 / -1; justify-self: start; }
+            .row .link { white-space: normal; }
+            .hero { padding-bottom: 44px; gap: 30px; }
+            .nav-links a:not(.btn) { display: none; }
+            .sec-head { flex-direction: column; align-items: flex-start; }
+            .letter { padding: 32px 24px 28px; transform: none; }
+            .stamp { right: -6px; bottom: -44px; width: 96px; height: 96px; }
+            .about { gap: 34px; }
         }
-
-        /* What we do */
-        .services {
-            flex: 1 1 100%;
-            padding: 10px 8px 2px;
-        }
-
-        .services-head {
-            display: flex;
-            align-items: baseline;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        .services-head .rule {
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(125,211,252,0.2), transparent);
-        }
-
-        .services-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .service {
-            flex: 1 1 260px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .service h3 {
-            font-size: 18px;
-            font-weight: 500;
-            color: #eaf6fc;
-        }
-
-        .service p {
-            font-size: 14.5px;
-            line-height: 1.55;
-            color: #8fb5c8;
-        }
-
-        /* Say hello */
-        .card-hello {
-            flex: 1 1 340px;
-            perspective: 1400px;
-            animation: flipIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
-        }
-
-        .card-hello .card-inner {
-            height: 100%;
-        }
-
-        .card-hello .face {
-            padding: 36px 44px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .card-hello:hover .face-front,
-        .card-hello.flipped .face-front {
-            background: rgba(125,211,252,0.07);
-            border-color: rgba(125,211,252,0.22);
-        }
-
-        .card-hello:hover .face-back,
-        .card-hello.flipped .face-back {
-            background: rgba(125,211,252,0.11);
-            border-color: rgba(125,211,252,0.32);
-        }
-
-        .hello-mail {
-            font-size: clamp(17px, 2vw, 21px);
-            color: #eaf6fc;
-            font-weight: 500;
-            word-break: break-all;
-        }
-
-        .hello-note {
-            font-size: 16px;
-            line-height: 1.5;
-            color: #c3dcea;
-        }
-
-        footer {
-            margin: 30px 20px 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-
-        footer p {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            color: #4c7288;
-            text-align: center;
-        }
-
-        footer p.dim {
-            color: #3b5d70;
-        }
-
-        @media (max-width: 640px) {
-            .page {
-                padding: 16px;
-            }
-            .card-hero .face-front,
-            .card-hero .face-back {
-                padding: 36px 26px;
-            }
-            .card-hero .face-front {
-                gap: 28px;
-            }
-            .hero-copy {
-                min-width: 0;
-            }
-            .hero-copy h1 {
-                font-size: clamp(34px, 11.5vw, 44px);
-            }
-            .card-proj .face-front,
-            .card-proj .face-back {
-                padding: 30px 24px;
-            }
-            .proj-title {
-                font-size: 30px;
-            }
-            .card-hello .face {
-                padding: 28px 26px;
-            }
-            footer {
-                margin: 24px 8px 4px;
-            }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            .bubble {
-                display: none;
-            }
-            .orb, .ray, .hero-logo, .badge-dot, .card {
-                animation: none;
-            }
-            .card-inner {
-                transition-duration: 0s;
-            }
+            html { scroll-behavior: auto; }
+            .btn { transition: none; }
         }
     </style>
 </head>
 <body>
-    <div class="page">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="ray ray-1"></div>
-        <div class="ray ray-2"></div>
-        <div class="bubble bubble-1"></div>
-        <div class="bubble bubble-2"></div>
-        <div class="bubble bubble-3"></div>
-        <div class="bubble bubble-4"></div>
-        <div class="bubble bubble-5"></div>
-        <div class="bubble bubble-6"></div>
-
-        <div class="wrap">
-            <div class="cards">
-                <div class="card card-hero" tabindex="0">
-                    <div class="card-inner">
-                        <div class="face face-front">
-                            <div class="hero-copy">
-                                <p class="eyebrow">AI Native Engineering</p>
-                                <h1>hyper<span class="dot">.</span><br>engineering</h1>
-                                <p class="hero-pitch">We build AI-powered solutions.</p>
-                            </div>
-                            <img src="assets/logo-light-transparent.png" alt="Hyper" class="hero-logo">
-                        </div>
-                        <div class="face face-back">
-                            <p class="eyebrow">About</p>
-                            <p class="about-text">Hyper Engineering LLC is an independent software studio building AI-native products and helping teams ship theirs. We design, engineer, and operate our own apps end to end, advocate for AI-native engineering workflows, and provide consulting that helps engineers and businesses ship AI-native products.</p>
-                            <p class="about-meta">Est. 2026 · <a href="mailto:hi@hyper.engineering">hi@hyper.engineering</a></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="services">
-                    <div class="services-head">
-                        <h2 class="eyebrow">What we do</h2>
-                        <div class="rule"></div>
-                    </div>
-                    <div class="services-grid">
-                        <div class="service">
-                            <h3>Product engineering</h3>
-                            <p>We build and ship our own consumer and productivity apps, designed AI-native from the first line of code.</p>
-                        </div>
-                        <div class="service">
-                            <h3>Applied AI</h3>
-                            <p>LLM-powered features, agents, and automation, integrated into real products, not demos.</p>
-                        </div>
-                        <div class="service">
-                            <h3>Consulting</h3>
-                            <p>We help teams design and ship AI-powered software. <a href="mailto:hi@hyper.engineering">Get in touch</a>.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card card-hello" tabindex="0">
-                    <div class="card-inner">
-                        <div class="face face-front">
-                            <span class="eyebrow">Say hello</span>
-                            <a href="mailto:hi@hyper.engineering" class="hello-mail">hi@hyper.engineering</a>
-                        </div>
-                        <div class="face face-back">
-                            <span class="eyebrow">We reply fast</span>
-                            <span class="hello-note">Consulting, partnerships, or just curious — <a href="mailto:hi@hyper.engineering">write to us</a>.</span>
-                        </div>
-                    </div>
-                </div>
+    <div class="wrap">
+        <nav>
+            <a href="#top" class="brand" id="top">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="16" fill="#1557ff"/><ellipse cx="32" cy="32" rx="27" ry="8" fill="none" stroke="#14151a" stroke-width="3.5" transform="rotate(-20 32 32)"/><path d="M16.8 37.5a16 16 0 0 0 30.3-10.6" fill="#1557ff"/></svg>
+                Hyper Engineering
+            </a>
+            <div class="nav-links">
+                <a href="#made">Projects</a>
+                <a href="#about">About</a>
+                <a href="#hello" class="btn btn-blue">Say hello</a>
             </div>
+        </nav>
 
-            <footer>
-                <p>&copy; 2026 Hyper Engineering LLC · Registered in California · hi@hyper.engineering</p>
-                <p class="dim">https://hyper.engineering</p>
-            </footer>
-        </div>
+        <main>
+            <header class="hero">
+                <div class="hero-copy">
+                    <span class="mono log">Independent software // Built with AI</span>
+                    <h1>Small tools, games and <span class="u">experiments.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 80 11, 120 6 S 180 3, 198 7" fill="none" stroke="#1557ff" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+                    <p class="lede">Things I design and build with AI. One plugin is live, and a word game is on the way.</p>
+                    <div class="cta">
+                        <a href="#made" class="btn btn-blue">See the projects <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <div class="hero-art">
+                    <picture>
+                        <source srcset="assets/desk.webp" type="image/webp">
+                        <img src="assets/desk.jpg" width="1168" height="880" alt="Ink drawing of an astronaut writing on a tablet at a messy desk in a space cabin, with a cat asleep next to the laptop.">
+                    </picture>
+                </div>
+            </header>
+
+            <section id="made">
+                <div class="sec-head">
+                    <div>
+                        <span class="mono">/ Projects</span>
+                        <h2>Things I've made.</h2>
+                    </div>
+                </div>
+                <article class="card feature">
+                    <span class="sticky live">Live</span>
+                    <div class="feature-main">
+                        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+                        <h3>NoteGateway <small>for Supernote</small></h3>
+                        <p class="why">A plugin that lets Claude, ChatGPT and other AI tools read your Supernote notes.</p>
+                        <p>I built it because I was tired of taking photos of my notes every time I wanted to ask an AI about them.</p>
+                        <a class="btn btn-blue visit" href="https://notegateway.ai" target="_blank" rel="noopener">Visit notegateway.ai <span aria-hidden="true">→</span></a>
+                        <p class="fine">NoteGateway is not affiliated with Supernote or Ratta.</p>
+                    </div>
+                </article>
+                <article class="card row">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></svg></div>
+                    <div>
+                        <h3>WordPunch</h3>
+                        <p>A word game, still in the works. <a class="link" href="https://wordpunch.com" target="_blank" rel="noopener">Sign up to get notified <span aria-hidden="true">→</span></a></p>
+                    </div>
+                    <span class="sticky soon">Coming soon</span>
+                </article>
+            </section>
+
+            <section id="about">
+                <div class="about">
+                    <div class="about-side">
+                        <span class="mono">/ About</span>
+                        <h2>Who's behind this.</h2>
+                    </div>
+                    <div class="letter">
+                        <span class="mono">Hyper Engineering LLC · California</span>
+                        <p>Hi, I'm Sameer. Hyper Engineering is my own small company. There's no team, so when you email, you get me.</p>
+                        <p>I use AI at work, and I build apps with it. Some started as a problem I wanted fixed. Others, like the game, are experiments.</p>
+                        <span class="sign">Sameer</span>
+                        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+                            <defs><path id="arc-top" d="M60 60 m-43 0 a43 43 0 1 1 86 0"/><path id="arc-bot" d="M60 60 m-45 0 a45 45 0 0 0 90 0"/></defs>
+                            <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                            <circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <text font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="2" fill="currentColor"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">HYPER ENGINEERING</textPath></text>
+                            <text font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="2" fill="currentColor"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">EST. 2026</textPath></text>
+                            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(60 60) rotate(35)">
+                                <path d="M0 -20 C 8 -12, 8 2, 5 10 H -5 C -8 2, -8 -12, 0 -20 Z"/>
+                                <circle cx="0" cy="-6" r="3"/>
+                                <path d="M-5 4 l-6 8 l6 -2 M5 4 l6 8 l-6 -2 M-2 14 l2 6 l2 -6"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hello" class="hello">
+                <span class="mono">/ Contact</span>
+                <h2>Say hello.</h2>
+                <a class="mail" href="mailto:hi@hyper.engineering">hi@hyper.engineering</a>
+                <p>Questions, bug reports and ideas are all welcome.</p>
+            </section>
+        </main>
+
+        <footer>
+            <span><strong>© 2026 Hyper Engineering LLC</strong> · Registered in California</span>
+            <a href="mailto:hi@hyper.engineering">hi@hyper.engineering</a>
+        </footer>
     </div>
-
-    <script>
-        document.querySelectorAll('.card').forEach(function (card) {
-            function toggle() {
-                card.classList.toggle('flipped');
-            }
-            card.addEventListener('click', function (e) {
-                if (e.target.closest('a')) return;
-                toggle();
-            });
-            card.addEventListener('keydown', function (e) {
-                if (e.target.closest('a')) return;
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    toggle();
-                }
-            });
-        });
-    </script>
 </body>
 </html>
