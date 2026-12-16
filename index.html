@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hyper Engineering: small tools, games and experiments</title>
-    <meta name="description" content="Small tools, games and experiments, built with AI.">
+    <meta name="description" content="Independent software built with AI. NoteGateway for Supernote is live, and a word game is on the way.">
     <meta property="og:title" content="Hyper Engineering">
-    <meta property="og:description" content="Small tools, games and experiments, built with AI.">
+    <meta property="og:description" content="Independent software built with AI. NoteGateway for Supernote is live, and a word game is on the way.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hyper.engineering">
     <meta property="og:image" content="https://hyper.engineering/assets/desk.jpg">
@@ -82,7 +82,7 @@
 
         /* Hero */
         .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: center; padding: 26px 0 56px; }
-        .log { display: inline-block; border-bottom: 1px solid var(--line); padding-bottom: 3px; margin-bottom: 18px; }
+        .log { display: inline-block; white-space: nowrap; font-size: clamp(10px, 2.9vw, 12.5px); border-bottom: 1px solid var(--line); padding-bottom: 3px; margin-bottom: 18px; }
         h1 { font-size: clamp(42px, 5.6vw, 68px); line-height: 1.0; letter-spacing: -.035em; font-weight: 800; }
         h1 .u { position: relative; white-space: nowrap; }
         h1 .u svg { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .22em; overflow: visible; }
@@ -91,12 +91,6 @@
         .cta { display: flex; flex-wrap: wrap; gap: 14px; }
         .hero-art { position: relative; }
         .hero-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-        .note { position: absolute; }
-        .note svg { width: 46px; height: 34px; display: block; }
-        .note-a { left: 0; bottom: -34px; transform: rotate(-5deg); display: flex; align-items: flex-end; gap: 8px; }
-        .note-b { right: -6px; top: -20px; transform: rotate(6deg); text-align: right; }
-        .hero-copy { position: relative; }
-        .note-c { position: static; display: inline-flex; align-items: center; gap: 8px; margin-top: 34px; transform: rotate(-3deg); }
 
         /* Sections */
         section { border-top: 1.5px solid var(--line); padding: 34px 0 62px; }
@@ -105,12 +99,11 @@
         h2 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -.03em; line-height: 1.1; font-weight: 800; }
 
         /* Project cards */
-        .projects { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 22px; align-items: start; }
         .card { position: relative; background: var(--card); border: 1.5px solid #c9cbd6; border-radius: 10px; padding: 30px 30px 26px; }
         .card h3 { font-size: 27px; letter-spacing: -.02em; line-height: 1.15; font-weight: 800; }
         .card h3 small { font: 500 16px var(--sans); color: var(--soft); letter-spacing: 0; margin-left: 4px; }
         .card p { margin-top: 14px; color: var(--soft); }
-        .card p.why { color: var(--ink); font-size: 19px; }
+        .card p.why { color: var(--ink); font-size: 20px; line-height: 1.4; }
         .icon { width: 52px; height: 52px; border-radius: 12px; background: #e3ecff; display: grid; place-items: center; margin-bottom: 18px; }
         .icon svg { width: 28px; height: 28px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .sticky {
@@ -124,16 +117,20 @@
         .facts { list-style: none; margin-top: 20px; border-top: 1px dashed #c9cbd6; }
         .facts li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px dashed #c9cbd6; font-size: 16.5px; color: var(--soft); }
         .facts .mono { font-size: 11.5px; padding-top: 4px; }
-        .card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; }
-        .fine { font-size: 13.5px; color: #6b6e78; max-width: 24em; }
-        .link { font-weight: 600; color: var(--blue); text-decoration: none; white-space: nowrap; }
-        .link:hover { text-decoration: underline; text-underline-offset: 4px; }
-        .side { display: grid; gap: 22px; }
-        .scrap { padding: 6px 6px 0; transform: rotate(-2deg); font-size: 18px; }
+        .fine { font-size: 13.5px; color: #6b6e78; }
+        .feature { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 36px; align-items: end; }
+        .feature-side { border-left: 1px dashed #c9cbd6; padding-left: 36px; }
+        .feature .facts { margin-top: 0; }
+        .feature .fine { margin-top: 16px; }
+        .visit { margin-top: 24px; }
+        .row { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; margin-top: 22px; padding: 22px 30px; }
+        .row .icon { margin-bottom: 0; }
+        .row h3 { font-size: 22px; }
+        .row p { margin-top: 2px; }
+        .row .sticky { position: static; }
 
         /* About letter */
         .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px; align-items: start; }
-        .about-side p { color: var(--soft); margin-top: 14px; max-width: 20em; }
         .letter {
             position: relative; background: var(--card); border: 1.5px solid #c9cbd6;
             padding: 38px 42px 34px; transform: rotate(.6deg);
@@ -152,7 +149,7 @@
         /* Hello */
         .hello { text-align: center; padding-bottom: 76px; }
         .hello .mono { display: block; margin-bottom: 10px; }
-        .mail { display: inline-block; margin-top: 20px; font-size: clamp(26px, 4.4vw, 48px); font-weight: 800; letter-spacing: -.03em; text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 4px; text-underline-offset: 8px; }
+        .mail { display: inline-block; margin-top: 20px; font-size: clamp(26px, 4.4vw, 48px); font-weight: 800; letter-spacing: -.03em; text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 4px; text-underline-offset: 8px; text-decoration-skip-ink: none; }
         .mail:hover { color: var(--blue); }
         .hello p { color: var(--soft); margin-top: 22px; }
 
@@ -161,11 +158,12 @@
 
         @media (max-width: 860px) {
             body { font-size: 17px; }
-            .hero, .projects, .about { grid-template-columns: 1fr; }
-            .hero { padding-bottom: 70px; gap: 30px; }
+            .hero, .feature, .about { grid-template-columns: 1fr; }
+            .feature-side { border-left: 0; padding-left: 0; }
+            .row { grid-template-columns: auto 1fr; }
+            .row .sticky { grid-column: 1 / -1; justify-self: start; }
+            .hero { padding-bottom: 44px; gap: 30px; }
             .nav-links a:not(.btn) { display: none; }
-            .note-b { right: 0; top: -26px; }
-            .note-c { display: none; }
             .sec-head { flex-direction: column; align-items: flex-start; }
             .letter { padding: 32px 24px 28px; transform: none; }
             .stamp { right: -6px; bottom: -44px; width: 96px; height: 96px; }
@@ -186,7 +184,7 @@
                 Hyper Engineering
             </a>
             <div class="nav-links">
-                <a href="#made">Things I've made</a>
+                <a href="#made">Projects</a>
                 <a href="#about">About</a>
                 <a href="#hello" class="btn btn-blue">Say hello</a>
             </div>
@@ -195,16 +193,11 @@
         <main>
             <header class="hero">
                 <div class="hero-copy">
-                    <span class="mono log">Log 001 // Hyper Engineering</span>
+                    <span class="mono log">Independent software // Built with AI</span>
                     <h1>Small tools, games and <span class="u">experiments.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 80 11, 120 6 S 180 3, 198 7" fill="none" stroke="#1557ff" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
-                    <p class="lede">Software I build with AI. Some of it fixes a problem I had. Some of it is an experiment or a game.</p>
+                    <p class="lede">Things I design and build with AI. One plugin is live, and a word game is on the way.</p>
                     <div class="cta">
-                        <a href="#made" class="btn btn-blue">See what I've made <span aria-hidden="true">→</span></a>
-                        <a href="#hello" class="btn">Say hello</a>
-                    </div>
-                    <div class="note note-c hand" aria-hidden="true">
-                        <span>build it. try it. see.</span>
-                        <svg viewBox="0 0 46 34"><path d="M3 28 C 14 30, 30 24, 40 8 M40 8 l-9 3 M40 8 l1 10" fill="none" stroke="#1557ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <a href="#made" class="btn btn-blue">See the projects <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
                 <div class="hero-art">
@@ -212,7 +205,6 @@
                         <source srcset="assets/desk.webp" type="image/webp">
                         <img src="assets/desk.jpg" width="1168" height="880" alt="Ink drawing of an astronaut writing on a tablet at a messy desk in a space cabin, with a cat asleep next to the laptop.">
                     </picture>
-                    <div class="note note-b hand" aria-hidden="true">drawn,<br>not photographed.</div>
                 </div>
             </header>
 
@@ -222,34 +214,32 @@
                         <span class="mono">/ Projects</span>
                         <h2>Things I've made.</h2>
                     </div>
-                    <span class="hand" aria-hidden="true">one live. one on the way.</span>
                 </div>
-                <div class="projects">
-                    <article class="card">
-                        <span class="sticky live">Live</span>
+                <article class="card feature">
+                    <span class="sticky live">Live</span>
+                    <div class="feature-main">
                         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
                         <h3>NoteGateway <small>for Supernote</small></h3>
-                        <p class="why">I was tired of taking photos of my Supernote notes just to ask an AI about them.</p>
-                        <p>So I built a plugin that lets Claude, ChatGPT and other AI tools read my notes straight from the tablet.</p>
-                        <ul class="facts">
-                            <li><span class="mono">Price</span><span>Free. I'm new to pricing and haven't figured it out yet.</span></li>
-                            <li><span class="mono">Code</span><span>Not public yet. I plan to open it up after a security review.</span></li>
-                        </ul>
-                        <div class="card-foot">
-                            <span class="fine">NoteGateway is not affiliated with Supernote or Ratta.</span>
-                            <a class="link" href="https://notegateway.ai" target="_blank" rel="noopener">notegateway.ai →</a>
-                        </div>
-                    </article>
-                    <div class="side">
-                        <article class="card">
-                            <span class="sticky soon">Coming soon</span>
-                            <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></svg></div>
-                            <h3>WordPunch</h3>
-                            <p>A word game I'm working on. More here when it's ready.</p>
-                        </article>
-                        <p class="scrap hand" aria-hidden="true">more experiments on the way.</p>
+                        <p class="why">A plugin that lets Claude, ChatGPT and other AI tools read your Supernote notes.</p>
+                        <p>I built it because I was tired of taking photos of my notes every time I wanted to ask an AI about them.</p>
+                        <a class="btn btn-blue visit" href="https://notegateway.ai" target="_blank" rel="noopener">Visit notegateway.ai <span aria-hidden="true">→</span></a>
                     </div>
-                </div>
+                    <div class="feature-side">
+                        <ul class="facts">
+                            <li><span class="mono">Price</span><span>Free for now. I haven't worked out pricing yet.</span></li>
+                            <li><span class="mono">Code</span><span>Not public yet. I plan to publish it after a security review.</span></li>
+                        </ul>
+                        <p class="fine">NoteGateway is not affiliated with Supernote or Ratta.</p>
+                    </div>
+                </article>
+                <article class="card row">
+                    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></svg></div>
+                    <div>
+                        <h3>WordPunch</h3>
+                        <p>A word game, still in the works.</p>
+                    </div>
+                    <span class="sticky soon">Coming soon</span>
+                </article>
             </section>
 
             <section id="about">
@@ -257,13 +247,11 @@
                     <div class="about-side">
                         <span class="mono">/ About</span>
                         <h2>Who's behind this.</h2>
-                        <p>The short version: one person, one small company, and a mix of tools and experiments.</p>
                     </div>
                     <div class="letter">
                         <span class="mono">Hyper Engineering LLC · California</span>
-                        <p>Hyper Engineering is my own small LLC. There's no team behind it. When you email, you get me.</p>
-                        <p>I use AI at work, and I build apps with it. Some things here started as a problem I wanted fixed. Others are experiments, like games, that I build to try things out.</p>
-                        <p>I'm an introvert and not confident on camera, so there's no photo of me here. You get an astronaut instead.</p>
+                        <p>Hi, I'm Sameer. Hyper Engineering is my own small company. There's no team, so when you email, you get me.</p>
+                        <p>I use AI at work, and I build apps with it. Some started as a problem I wanted fixed. Others, like the game, are experiments.</p>
                         <span class="sign">Sameer</span>
                         <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
                             <defs><path id="arc-top" d="M60 60 m-43 0 a43 43 0 1 1 86 0"/><path id="arc-bot" d="M60 60 m-45 0 a45 45 0 0 0 90 0"/></defs>
@@ -285,7 +273,7 @@
                 <span class="mono">/ Contact</span>
                 <h2>Say hello.</h2>
                 <a class="mail" href="mailto:hi@hyper.engineering">hi@hyper.engineering</a>
-                <p>Questions, bugs, ideas, or just hello. It comes straight to me.</p>
+                <p>Questions, bug reports and ideas are all welcome.</p>
             </section>
         </main>
 
