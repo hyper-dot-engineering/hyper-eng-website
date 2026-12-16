@@ -1,17 +1,15 @@
 # hyper.engineering
 
-Agentic Engineering & Consulting website.
+Sameer's personal site for the things he builds.
 
 ## Structure
 
 ```
-├── index.html      # Main page (styles + scripts inline, no build step)
-├── agents/         # /agents page
-└── assets/         # Images
-    ├── main.png    # Logo (wide)
-    ├── main-s.png  # Logo (square, favicon)
-    ├── logo-light-transparent.png
-    └── gradient.png
+├── index.html          # The whole page (styles inline, no build step, no scripts)
+└── assets/
+    ├── desk.webp       # Hero illustration (paper whitened for blending)
+    ├── desk.jpg        # Hero fallback and social preview image
+    └── favicon.svg
 ```
 
 ## Development
