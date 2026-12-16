@@ -128,6 +128,8 @@
         .row h3 { font-size: 22px; }
         .row p { margin-top: 2px; }
         .row .sticky { position: static; }
+        .link { font-weight: 600; color: var(--blue); text-decoration: none; white-space: nowrap; }
+        .link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
         /* About letter */
         .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px; align-items: start; }
@@ -236,7 +238,7 @@
                     <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></svg></div>
                     <div>
                         <h3>WordPunch</h3>
-                        <p>A word game, still in the works.</p>
+                        <p>A word game, still in the works. <a class="link" href="https://wordpunch.com" target="_blank" rel="noopener">Sign up to get notified <span aria-hidden="true">→</span></a></p>
                     </div>
                     <span class="sticky soon">Coming soon</span>
                 </article>
